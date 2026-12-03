@@ -9,13 +9,20 @@
 <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="icon" href="images/icon-192.png" type="image/png" sizes="192x192">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 
 <style>
+/* Fonts are served from this site (SIL OFL 1.1, licences in /fonts): no request to Google Fonts */
+@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Fraunces';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-ext-opsz-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Fraunces';font-style:italic;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root{
   --ink:#0a0a0c;
   --ink-soft:#151318;
@@ -882,6 +889,21 @@ em{font-style:italic;color:inherit;}
 }
 .visit__map:hover{background:var(--ink-soft);}
 .visit__map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.visit__map-consent{
+  position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;padding:32px 28px 86px;text-align:center;color:var(--text-on-ink-dim);font-size:.9rem;line-height:1.6;
+}
+.visit__map-consent p{max-width:38ch;}
+.visit__map-consent a{color:var(--brass-light);border-bottom:1px solid currentColor;}
+.visit__map-pin{width:30px;height:30px;color:var(--brass-light);}
+.visit__map-load{
+  font:inherit;font-weight:600;font-size:.86rem;letter-spacing:.02em;cursor:pointer;
+  padding:12px 22px;border-radius:999px;border:1px solid var(--brass-light);background:transparent;color:var(--text-on-ink);
+  transition:background .3s var(--ease),color .3s var(--ease);
+}
+.visit__map-load:hover{background:var(--brass-light);color:var(--ink);}
+.visit__map-consent a:focus-visible,.visit__map-load:focus-visible{outline:2px solid var(--brass-light);outline-offset:3px;}
+.visit__map.is-live .visit__map-consent{display:none;}
 .visit__map-art{position:absolute;inset:0;width:100%;height:100%;}
 .visit__map-label textPath{
   font-family:var(--display);font-style:italic;font-size:13px;letter-spacing:.04em;
@@ -964,6 +986,18 @@ footer{background:var(--paper);color:var(--text-on-paper-dim);padding-block:80px
 .footer__col a:hover{color:var(--text-on-paper);}
 .footer__bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;font-size:.8rem;flex-wrap:wrap;gap:12px;}
 .footer__social{display:flex;gap:16px;}
+.footer__legal{display:flex;flex-wrap:wrap;gap:6px 22px;}
+.footer__legal a{border-bottom:1px solid transparent;transition:color .3s var(--ease),border-color .3s var(--ease);}
+.footer__legal a:hover{color:var(--text-on-paper);border-bottom-color:currentColor;}
+footer.footer--ink .footer__legal a:hover{color:var(--text-on-ink);}
+.shop-note{margin-top:18px;font-size:.86rem;line-height:1.6;color:var(--text-on-paper-dim);max-width:60ch;}
+.section.legal-section{padding-top:8px;}
+.legal h2{scroll-margin-top:100px;}
+.article-body.legal .article-brief__label{font-size:.72rem;line-height:1.4;color:#8f6a1f;margin-bottom:14px;}
+.legal .inline-link{color:#8f6a1f;}
+.legal .article-brief{margin:4px 0 28px;}
+.legal .article-brief li{font-size:.96rem;}
+.legal__date{font-size:.9rem !important;color:var(--text-on-paper-dim);margin-top:40px;}
 .footer__social a{width:36px;height:36px;border:1px solid var(--paper-line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s, color .3s;}
 .footer__social a:hover{border-color:var(--brass);color:var(--brass);}
 .footer__social svg{width:16px;height:16px;}
@@ -1273,7 +1307,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <i class="stat__flash" aria-hidden="true"></i>
           <span class="stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.3l2.7 5.6 6.1.6-4.6 4.1 1.3 6-5.5-3-5.5 3 1.3-6-4.6-4.1 6.1-.6Z"/></svg></span>
           <b class="stat__num" data-count-to="4.3" data-decimals="1" data-suffix="&nbsp;/&nbsp;5">4,3&nbsp;/&nbsp;5</b>
-          <span>Note clients · 835 avis Google</span>
+          <span>Note Google · 835 avis, relevés en octobre 2026</span>
           <i class="stat__bar" aria-hidden="true"></i>
         </div>
       </div>
@@ -1394,13 +1428,12 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
             <a href="https://www.instagram.com/dubaicenterlyon/?hl=fr" target="_blank" rel="noopener">@dubaicenterlyon</a>
           </div>
         </div>
-        <div class="visit__map">
-          <iframe
-            src="https://www.google.com/maps?q=Dubaï+Center+by+Zam-Zam+23+Rue+Paul+Bert+69003+Lyon&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Carte — Dubaï Center by Zam-Zam, 23 rue Paul Bert, 69003 Lyon"
-          ></iframe>
+        <div class="visit__map" data-map>
+          <div class="visit__map-consent">
+            <svg class="visit__map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <p id="map-info">Le plan est fourni par Google Maps. En l'affichant, vous acceptez que Google dépose des cookies et reçoive votre adresse IP. <a href="#confidentialite" data-open="confidentialitePage" data-hash="confidentialite">En savoir plus</a></p>
+            <button type="button" class="visit__map-load" data-map-load aria-describedby="map-info">Accepter et afficher le plan</button>
+          </div>
           <a class="visit__map-cta" href="https://www.google.com/maps/search/?api=1&query=Dubaï+Center+by+Zam-Zam+23+Rue+Paul+Bert+69003+Lyon" target="_blank" rel="noopener" aria-label="Ouvrir l'itinéraire vers Dubaï Center dans Google Maps">
             <span>Ouvrir dans Google Maps</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
@@ -1583,7 +1616,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
 
     <div class="bigstat reveal">
       <div class="bigstat__num"><span data-count-to="4.3" data-decimals="1">0</span>/5</div>
-      <p class="bigstat__label">Note moyenne, sur 835 avis Google</p>
+      <p class="bigstat__label">Note moyenne sur Google, 835 avis relevés en octobre 2026. <a href="https://www.google.com/maps/search/?api=1&amp;query=Duba%C3%AF+Center+by+Zam-Zam+23+Rue+Paul+Bert+69003+Lyon" target="_blank" rel="noopener" class="inline-link">Voir les avis</a></p>
     </div>
   </section>
 
@@ -1683,7 +1716,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <a href="#article-nigelle" class="article-row" data-open="articleNigellePage" data-hash="article-nigelle">
           <div class="article-row__body">
             <p class="article-row__tag">Bazar &middot; Bien-être &middot; 6 min de lecture</p>
-            <h2 class="article-row__title">Huile de nigelle&nbsp;: la petite graine que le Prophète appelait « le remède de tous les maux »</h2>
+            <h2 class="article-row__title">Huile de nigelle&nbsp;: l'histoire de la graine noire, de l'Égypte antique à nos étagères</h2>
             <p class="article-row__excerpt">Habba Sawda, cumin noir, Nigella sativa&nbsp;: plongée dans l'histoire et les usages d'une graine qui traverse les cuisines et les routines bien-être depuis l'Antiquité.</p>
             <span class="article-row__meta">Lire l'article
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg>
@@ -1756,11 +1789,11 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
       </div>
 
       <div class="article-body reveal">
-        <p>Il existe, dans le sous-sol aride du Hedjaz, un puits qui n'a jamais cessé de couler depuis des millénaires — malgré des millions de prélèvements chaque année et l'aridité extrême du désert qui l'entoure. Ce puits s'appelle Zam-Zam. Et c'est de lui que notre galerie tient son nom.</p>
+        <p>Il existe, dans le sous-sol aride du Hedjaz, un puits qui, selon la tradition, n'a jamais cessé de couler depuis des millénaires, malgré l'aridité extrême du désert qui l'entoure. Ce puits s'appelle Zam-Zam. Et c'est de lui que notre galerie tient son nom.</p>
 
         <h2>Une source née d'un désespoir, devenue un don</h2>
         <p>La tradition musulmane raconte qu'Hajar, seule avec son fils Ismaël dans le désert brûlant, courut sept fois entre deux collines — Safa et Marwa — à la recherche d'un peu d'eau pour son enfant. C'est à cet instant, dit le récit, qu'une source jaillit sous les pieds du nourrisson. Le mot « Zam-Zam » viendrait d'ailleurs de l'expression que prononça Hajar en tentant d'endiguer le jaillissement&nbsp;: « zomë zomë », que l'on pourrait traduire par « arrête-toi, arrête-toi ».</p>
-        <p>Quatorze siècles plus tard, le puits est toujours là, à quelques mètres de la Kaaba. Il alimente aujourd'hui plusieurs millions de pèlerins chaque année, sans jamais s'assécher — un fait qui a longtemps intrigué les hydrogéologues venus étudier la nappe qui l'alimente.</p>
+        <p>Quatorze siècles plus tard, le puits est toujours là, à quelques mètres de la Kaaba. Il désaltère aujourd'hui plusieurs millions de pèlerins chaque année, et la tradition y voit une source qui ne tarit jamais.</p>
 
         <div class="article-pullquote">« Une eau que l'on ne boit jamais à la légère&nbsp;: on la reçoit, on la partage, on la ramène à ceux qui n'ont pas pu faire le voyage. »</div>
 
@@ -1772,7 +1805,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p>Beaucoup de nos clients viennent en chercher juste après leur retour du pèlerinage, pour prolonger le voyage à travers ce qu'ils offrent à leurs proches. D'autres, qui n'ont pas encore eu la chance de faire ce déplacement, trouvent dans ces quelques centilitres une manière de s'y relier malgré la distance.</p>
 
         <h2>Comment la reconnaître avant de l'acheter</h2>
-        <p>L'authenticité de l'eau de Zam-Zam se joue à quelques détails simples&nbsp;: un contenant intact et scellé d'origine, une provenance clairement identifiée, et — le plus souvent — une eau légèrement chargée en minéraux, ce qui explique sa saveur particulière, parfois décrite comme légèrement alcaline. En cas de doute, n'hésitez jamais à demander conseil à nos vendeurs&nbsp;: c'est un produit sur lequel nous sommes particulièrement vigilants, precisément parce qu'il porte le nom de notre maison.</p>
+        <p>L'authenticité de l'eau de Zam-Zam se joue à quelques détails simples&nbsp;: un contenant intact et scellé d'origine, une provenance clairement identifiée, et — le plus souvent — une eau à la saveur particulière, que beaucoup reconnaissent immédiatement. En cas de doute, n'hésitez jamais à demander conseil à nos vendeurs&nbsp;: c'est un produit sur lequel nous sommes particulièrement vigilants, precisément parce qu'il porte le nom de notre maison.</p>
 
         <div class="article-brief">
           <p class="article-brief__label">En bref</p>
@@ -1788,7 +1821,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
       <div class="article-related reveal">
         <p class="article-related__label">À lire aussi</p>
         <a href="#article-nigelle" data-open="articleNigellePage" data-hash="article-nigelle">
-          Huile de nigelle&nbsp;: la petite graine aux mille vertus
+          Huile de nigelle&nbsp;: l'histoire de la graine noire, de l'Égypte antique à nos étagères
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg>
         </a>
       </div>
@@ -1814,7 +1847,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
     <div class="wrap">
       <div class="histoire-hero__head reveal">
         <p class="eyebrow">Bazar &middot; Bien-être</p>
-        <h1>Huile de nigelle&nbsp;: la petite graine que le Prophète appelait « le remède de tous les maux »</h1>
+        <h1>Huile de nigelle&nbsp;: l'histoire de la graine noire, de l'Égypte antique à nos étagères</h1>
         <div class="article-meta">
           <span>Dubaï Center</span><span class="dot"></span><span>Le Blog</span><span class="dot"></span><span>6 min de lecture</span>
         </div>
@@ -1830,23 +1863,24 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
       </div>
 
       <div class="article-body reveal">
-        <p>Il n'existe sans doute pas de graine plus commentée dans l'histoire des remèdes traditionnels que la nigelle. On lui prête des vertus depuis l'Égypte antique — un flacon d'huile de nigelle aurait même été retrouvé dans le tombeau de Toutânkhamon — et sa réputation n'a cessé de grandir depuis, jusqu'à traverser les frontières et les siècles pour atterrir, aujourd'hui, dans notre rayon Bazar.</p>
+        <p>Il existe peu de graines dont l'histoire soit aussi riche que celle de la nigelle. On la cultive et on la commente depuis l'Égypte antique — un flacon d'huile de nigelle aurait même été retrouvé dans le tombeau de Toutânkhamon — et sa réputation n'a cessé de grandir depuis, jusqu'à traverser les frontières et les siècles pour atterrir, aujourd'hui, dans notre rayon Bazar.</p>
 
         <h2>Une graine, mille noms</h2>
         <p>Habba Sawda en arabe, littéralement « la graine noire ». Nigella sativa pour les botanistes. Cumin noir ou « black seed » dans les pays anglo-saxons. Sous toutes ces appellations se cache la même petite graine anguleuse, récoltée sur une fleur bleu pâle aux pétales fins, cultivée principalement en Égypte, en Éthiopie, en Syrie et en Inde.</p>
-        <p>Une parole célèbre, rapportée dans la tradition prophétique, dit que la graine noire est un remède pour tous les maux, à l'exception de la mort elle-même. C'est cette réputation, transmise oralement de génération en génération, qui explique la place particulière qu'occupe encore aujourd'hui la nigelle dans les foyers du monde entier.</p>
+        <p>Dans la tradition prophétique, la graine noire tient une place à part, et cette réputation, transmise de génération en génération, explique la place particulière qu'occupe encore aujourd'hui la nigelle dans les foyers du monde entier. Il s'agit d'un héritage culturel et religieux&nbsp;: il ne remplace en rien un avis médical.</p>
 
         <div class="article-pullquote">« On ne la choisit pas pour son goût — franc, presque poivré — mais pour tout ce qu'elle représente depuis des siècles dans les traditions de bien-être. »</div>
 
         <h2>De la graine à l'huile&nbsp;: un pressage qui change tout</h2>
-        <p>Pressée à froid, sans chauffe ni raffinage, la graine de nigelle libère une huile brun-doré, à l'odeur intense et légèrement fumée. C'est cette méthode de pression à froid qui préserve le mieux ses composés actifs, en particulier la thymoquinone, la molécule la plus étudiée de la plante. Une huile de qualité doit être trouble, dense, et jamais totalement inodore&nbsp;: une huile trop claire ou trop neutre a souvent perdu, en route, ce qui faisait tout son intérêt.</p>
+        <p>Pressée à froid, sans chauffe ni raffinage, la graine de nigelle libère une huile brun-doré, à l'odeur intense et légèrement fumée. C'est cette méthode de pression à froid qui préserve le mieux son goût et son parfum. Une huile de qualité doit être trouble, dense, et jamais totalement inodore&nbsp;: une huile trop claire ou trop neutre a souvent perdu, en route, ce qui faisait tout son intérêt.</p>
 
         <h2>Les usages que l'on nous rapporte le plus souvent</h2>
         <p>En cuisine, quelques graines entières relèvent un pain, un fromage ou une salade avec une pointe légèrement poivrée et anisée. En huile, nos clients l'utilisent de trois façons principales&nbsp;: quelques gouttes pures avalées le matin à jeun, un mélange avec du miel pour en adoucir le goût, ou une application directe sur la peau et le cuir chevelu dans le cadre d'une routine beauté.</p>
         <p>C'est d'ailleurs l'un des produits les plus demandés de notre rayon Bazar, toutes générations confondues&nbsp;: les habitués reviennent fidèlement vers les mêmes marques, pendant que les plus jeunes clients la découvrent souvent via les routines beauté avant de s'intéresser à son usage traditionnel.</p>
 
-        <h2>Une graine puissante, à utiliser avec discernement</h2>
-        <p>Comme tout actif concentré, la nigelle se respecte&nbsp;: on commence par de petites quantités, on observe comment le corps réagit, et on évite un usage prolongé sans discernement — en particulier en cas de grossesse, de traitement médical en cours, ou chez les jeunes enfants. Nos vendeurs prennent volontiers le temps d'expliquer ces précautions en boutique&nbsp;; ce n'est jamais du temps perdu quand il s'agit de bien-être.</p>
+        <h2>Une huile à utiliser avec discernement</h2>
+        <p>Comme tout actif concentré, la nigelle se respecte&nbsp;: on commence par de petites quantités, on observe comment le corps réagit, et on évite un usage prolongé sans discernement — en particulier en cas de grossesse, de traitement médical en cours, ou chez les jeunes enfants. Nos vendeurs prennent volontiers le temps d'expliquer ces précautions en boutique&nbsp;; ce n'est jamais du temps perdu.</p>
+        <p><strong>Important&nbsp;:</strong> cet article raconte l'histoire et les usages traditionnels de la nigelle. Il ne s'agit pas d'un conseil médical, et l'huile de nigelle n'est pas un médicament&nbsp;: elle ne prévient, ne soigne ni ne guérit aucune maladie. En cas de grossesse, d'allaitement, de traitement en cours ou pour un enfant, demandez d'abord l'avis d'un médecin ou d'un pharmacien.</p>
 
         <div class="article-brief">
           <p class="article-brief__label">En bref</p>
@@ -1862,7 +1896,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
       <div class="article-related reveal">
         <p class="article-related__label">À lire aussi</p>
         <a href="#article-siwak" data-open="articleSiwakPage" data-hash="article-siwak">
-          Le siwak&nbsp;: un rituel d'hygiène naturelle transmis depuis quatorze siècles
+          Le siwak&nbsp;: la brosse à dents que la nature perfectionne depuis quatorze siècles
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg>
         </a>
       </div>
@@ -1908,7 +1942,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
 
         <h2>L'arbre qui porte le nom de sa fonction</h2>
         <p>Le siwak est taillé dans les racines ou les jeunes branches du Salvadora persica, un arbuste résistant qui pousse dans les régions arides d'Arabie, d'Afrique de l'Est et d'Asie du Sud. Les botanistes l'ont d'ailleurs surnommé « l'arbre à brosse à dents » — toothbrush tree — tant son usage traditionnel est ancré depuis l'Antiquité, bien avant l'apparition de l'islam, qui en a ensuite largement recommandé et popularisé l'usage quotidien.</p>
-        <p>Sa composition naturelle est presque un pied de nez à l'industrie moderne&nbsp;: le bois du Salvadora persica contient naturellement du fluorure, des tanins, des huiles essentielles antibactériennes et de la vitamine C — soit, à peu de choses près, la liste des ingrédients qu'on retrouve, reconstitués artificiellement, dans un dentifrice classique.</p>
+        <p>Son bois fibreux, au goût légèrement piquant, se prête naturellement au geste&nbsp;: une fois taillée, son extrémité s'ouvre en fines fibres souples, comme un petit pinceau. Le siwak s'utilise en complément du brossage et des soins recommandés par votre dentiste, pas à leur place.</p>
 
         <div class="article-pullquote">« On ne se contente pas de se brosser les dents avec un siwak&nbsp;: on perpétue un geste transmis, souvent en famille, depuis l'enfance. »</div>
 
@@ -1978,7 +2012,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p>On a retrouvé des noyaux de dattes datant de plus de 6&nbsp;000 ans dans des fouilles archéologiques du Golfe Persique. Peu de fruits peuvent revendiquer une histoire aussi ancienne — et aucun n'a autant façonné la vie quotidienne des peuples du désert que la datte, ce fruit du palmier-dattier capable de survivre là où presque rien d'autre ne pousse.</p>
 
         <h2>Le fruit qui a permis de traverser le désert</h2>
-        <p>Riche en sucres naturels, en fibres et en minéraux, la datte est longtemps restée l'aliment de base des caravanes traversant l'Arabie&nbsp;: légère, calorique, se conservant des mois sans réfrigération, elle était l'équivalent d'une ration de survie, mille ans avant l'invention de la barre énergétique. Cette réputation nutritive lui vaut, encore aujourd'hui, une place de choix pendant le Ramadan, où elle est traditionnellement le premier aliment consommé à la rupture du jeûne.</p>
+        <p>Naturellement sucrée et nourrissante, la datte est longtemps restée l'aliment de base des caravanes traversant l'Arabie&nbsp;: légère, calorique, se conservant des mois sans réfrigération, elle était l'équivalent d'une ration de survie, mille ans avant l'invention de la barre énergétique. Cette réputation nutritive lui vaut, encore aujourd'hui, une place de choix pendant le Ramadan, où elle est traditionnellement le premier aliment consommé à la rupture du jeûne.</p>
 
         <h2>Un même fruit, une infinité de caractères</h2>
         <p>Il existe plus de 200 variétés de dattes cultivées dans le monde, et chacune a son propre caractère. La Medjool, originaire du Maroc puis largement cultivée aujourd'hui, est charnue, presque caramélisée, souvent surnommée « la reine des dattes ». L'Ajwa, cultivée à Médine, est plus petite, sombre et dense, réputée pour être l'une des variétés les plus recherchées et symboliquement les plus précieuses. La Deglet Nour, translucide et moins sucrée, séduit par sa texture plus ferme et sa polyvalence en cuisine.</p>
@@ -2031,22 +2065,23 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 01</p>
         <h1>Bazar</h1>
         <p class="histoire-hero__sub">Objets, souvenirs et trésors du quotidien venus d'ailleurs&nbsp;: huiles, bien-être, senteurs et épicerie fine, assemblés dans notre galerie depuis 2009.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
 
   <nav class="shopnav" aria-label="Catégories de produits">
     <div class="shopnav__track" id="shopnavTrack">
-      <button type="button" class="shopnav__pill is-active" data-filter="all">Tous<span class="count">(196)</span></button>
+      <button type="button" class="shopnav__pill is-active" data-filter="all">Tous<span class="count">(179)</span></button>
       <button type="button" class="shopnav__pill" data-filter="huiles">Huiles<span class="count">(3)</span></button>
       <button type="button" class="shopnav__pill" data-filter="miels">Miels<span class="count">(10)</span></button>
-      <button type="button" class="shopnav__pill" data-filter="bien-etre">Bien-être<span class="count">(60)</span></button>
+      <button type="button" class="shopnav__pill" data-filter="bien-etre">Bien-être<span class="count">(48)</span></button>
       <button type="button" class="shopnav__pill" data-filter="cheveux">Cheveux & Capillaire<span class="count">(18)</span></button>
-      <button type="button" class="shopnav__pill" data-filter="complements">Compléments<span class="count">(19)</span></button>
+      <button type="button" class="shopnav__pill" data-filter="complements">Compléments<span class="count">(18)</span></button>
       <button type="button" class="shopnav__pill" data-filter="senteur-maison">Senteur Maison<span class="count">(20)</span></button>
       <button type="button" class="shopnav__pill" data-filter="parfums">Parfums<span class="count">(26)</span></button>
       <button type="button" class="shopnav__pill" data-filter="coffrets">Coffrets<span class="count">(5)</span></button>
-      <button type="button" class="shopnav__pill" data-filter="epicerie">Épicerie<span class="count">(20)</span></button>
+      <button type="button" class="shopnav__pill" data-filter="epicerie">Épicerie<span class="count">(16)</span></button>
       <button type="button" class="shopnav__pill" data-filter="traditions">Traditions<span class="count">(9)</span></button>
       <button type="button" class="shopnav__pill" data-filter="horloges">Horloges Adhan<span class="count">(6)</span></button>
     </div>
@@ -2476,68 +2511,14 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="product-card__price">Dès 7 €</p>
         </a>
 
-        <a href="#produit-megamass" class="product-card" data-open="produitNewMegamassPage" data-hash="produit-megamass" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/megamass_pro.jpg" alt="Mega Mass"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Mega Mass</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-engraisses-rapide" class="product-card" data-open="produitEngraissesRapidePage" data-hash="produit-engraisses-rapide" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/engraisses_rapide_hero.jpg" alt="Pâte l'Engraissés Rapide"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Pâte l'Engraissés Rapide</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-asthme" class="product-card" data-open="produitNewAsthmePage" data-hash="produit-asthme" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/asthme_pro.jpg" alt="Composé de l'Asthme"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Composé de l'Asthme</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-faiblesse-sexuelle" class="product-card" data-open="produitNewFaiblesseSexuellePage" data-hash="produit-faiblesse-sexuelle" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/faiblesse_sexuelle_pro.jpg" alt="Composé — Faiblesse Sexuelle"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Composé — Faiblesse Sexuelle</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-ejaculation-precoce" class="product-card" data-open="produitNewEjaculationPrecocePage" data-hash="produit-ejaculation-precoce" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/ejaculation_precoce_hero.jpg" alt="Composé — Éjaculation Précoce"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Composé — Éjaculation Précoce</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-fertilite" class="product-card" data-open="produitNewFertilitePage" data-hash="produit-fertilite" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/fertilite_pro.jpg" alt="Composé de Fertilité"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Composé de Fertilité</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-estomac" class="product-card" data-open="produitNewEstomacPage" data-hash="produit-estomac" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/estomac_digestif_pro.jpg" alt="Composé de l'Appareil Digestif"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Composé de l'Appareil Digestif</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-prostate" class="product-card" data-open="produitNewProstatePage" data-hash="produit-prostate" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/prostate_pro.jpg" alt="Pâte de Prostate"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Pâte de Prostate</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-pate-estomac" class="product-card" data-open="produitPateEstomacPage" data-hash="produit-pate-estomac" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/pate_estomac_hero.jpg" alt="Pâte des Maladies de l'Estomac"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Pâte des Maladies de l'Estomac</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
         <a href="#produit-mousse-arabia" class="product-card" data-open="produitMousseArabiaPage" data-hash="produit-mousse-arabia" data-category="bien-etre">
           <div class="product-card__photo"><img src="images/mousse_arabia_magique.jpg" alt="Mousse Arabia Magique"></div>
@@ -2553,26 +2534,8 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="product-card__price">10 €</p>
         </a>
 
-        <a href="#produit-reins-enuresie" class="product-card" data-open="produitNewReinsEnuresiePage" data-hash="produit-reins-enuresie" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/reins_enuresie_pro.jpg" alt="Pâte des Reins et de l'Énurésie Nocturne"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Pâte des Reins et de l'Énurésie Nocturne</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-antidote" class="product-card" data-open="produitNewAntidotePage" data-hash="produit-antidote" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/antidote_pro.jpg" alt="Antidote (Ma'jun Al-Tawakkul)"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Antidote (Ma'jun Al-Tawakkul)</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
-        <a href="#produit-thyroide" class="product-card" data-open="produitNewThyroidePage" data-hash="produit-thyroide" data-category="bien-etre">
-          <div class="product-card__photo"><img src="images/thyroide_pro.jpg" alt="Pâte de Thyroïde"></div>
-          <p class="product-card__cat">Bien-être</p>
-          <h3 class="product-card__name">Pâte de Thyroïde</h3>
-          <p class="product-card__price">10 €</p>
-        </a>
 
         <a href="#produit-trichup-shampoo" class="product-card" data-open="produitNewTrichupShampooPage" data-hash="produit-trichup-shampoo" data-category="cheveux">
           <div class="product-card__photo"><img src="images/trichup_shampoo_pro.jpg" alt="Shampooing Trichup aux plantes"></div>
@@ -2714,12 +2677,6 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="product-card__price">15 €</p>
         </a>
 
-        <a href="#produit-exode" class="product-card" data-open="produitNewExodePage" data-hash="produit-exode" data-category="complements">
-          <div class="product-card__photo"><img src="images/exode_pro.jpg" alt="exode — Booster d'immunité"></div>
-          <p class="product-card__cat">Compléments alimentaires</p>
-          <h3 class="product-card__name">exode — Booster d'immunité</h3>
-          <p class="product-card__price">15 €</p>
-        </a>
 
         <a href="#produit-tonusante-moringa" class="product-card" data-open="produitNewTonusanteMoringaPage" data-hash="produit-tonusante-moringa" data-category="complements">
           <div class="product-card__photo"><img src="images/moringa_force_pro.jpg" alt="Moringa Force"></div>
@@ -3358,33 +3315,9 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="product-card__price">3 € l'un, 5 € les deux</p>
         </a>
 
-        <a href="#produit-the-antidiabete" class="product-card" data-open="produitNewTheAntidiabetePage" data-hash="produit-the-antidiabete" data-category="epicerie">
-          <div class="product-card__photo"><img src="images/the_antidiabete.jpg" alt="Thé Anti-Diabète"></div>
-          <p class="product-card__cat">Épicerie</p>
-          <h3 class="product-card__name">Thé Anti-Diabète</h3>
-          <p class="product-card__price">3 €</p>
-        </a>
 
-        <a href="#produit-the-minceur" class="product-card" data-open="produitNewTheMinceurPage" data-hash="produit-the-minceur" data-category="epicerie">
-          <div class="product-card__photo"><img src="images/the_minceur.jpg" alt="Thé Minceur"></div>
-          <p class="product-card__cat">Épicerie</p>
-          <h3 class="product-card__name">Thé Minceur</h3>
-          <p class="product-card__price">3 €</p>
-        </a>
 
-        <a href="#produit-the-colon" class="product-card" data-open="produitNewTheColonPage" data-hash="produit-the-colon" data-category="epicerie">
-          <div class="product-card__photo"><img src="images/the_colon.jpg" alt="Thé Côlon"></div>
-          <p class="product-card__cat">Épicerie</p>
-          <h3 class="product-card__name">Thé Côlon</h3>
-          <p class="product-card__price">3 €</p>
-        </a>
 
-        <a href="#produit-diabete-the-alt" class="product-card" data-open="produitNewDiabeteTheAltPage" data-hash="produit-diabete-the-alt" data-category="epicerie">
-          <div class="product-card__photo"><img src="images/diabete_the_alt.jpg" alt="Diabète-Thé"></div>
-          <p class="product-card__cat">Épicerie</p>
-          <h3 class="product-card__name">Diabète-Thé</h3>
-          <p class="product-card__price">3 €</p>
-        </a>
 
         <a href="#produit-kabir-fenouil" class="product-card" data-open="produitNewKabirFenouilPage" data-hash="produit-kabir-fenouil" data-category="epicerie">
           <div class="product-card__photo"><img src="images/kabir_fenouil.jpg" alt="Grains de Fenouil naturel"></div>
@@ -3561,6 +3494,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 02</p>
         <h1>Homme</h1>
         <p class="histoire-hero__sub">Qamis, djellabas et prêt-à-porter masculin, dans des matières nobles &mdash; catalogue en cours de constitution, photos à venir.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
@@ -4099,6 +4033,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 03</p>
         <h1>Femme</h1>
         <p class="histoire-hero__sub">Abayas, hijabs et tenues élégantes pour toutes les occasions &mdash; catalogue en cours de constitution, photos à venir.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
@@ -4387,6 +4322,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 04</p>
         <h1>Librairie</h1>
         <p class="histoire-hero__sub">Corans, ouvrages religieux et littérature du monde arabo-musulman &mdash; catalogue en cours de constitution.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
@@ -5300,6 +5236,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 05</p>
         <h1>Accessoires &amp; Déco</h1>
         <p class="histoire-hero__sub">Tapis de prière, plateaux, encensoirs, jeux et objets pour la maison &mdash; catalogue en cours de constitution.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
@@ -5547,6 +5484,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
         <p class="eyebrow">Boutique 06</p>
         <h1>JF Darna</h1>
         <p class="histoire-hero__sub">L’art du caftan &mdash; caftans et tenues de cérémonie, robes maison et accessoires précieux (bracelets, ceintures, colliers, bagues), pour sublimer chaque grande occasion.</p>
+        <p class="shop-note">Prix en euros TTC, pratiqués en boutique. Ce site présente nos produits mais ne permet pas de les commander&nbsp;: tous les achats se font sur place.</p>
       </div>
     </div>
   </section>
@@ -14271,7 +14209,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Huile de Costus Marin</h1>
           <div class="product-price">7 €<span class="note">60 ml</span></div>
-          <p style="margin-top:24px;">Le costus marin (Qust al-Hindi) est une racine traditionnelle mentionnée dans la médecine prophétique, utilisée depuis des siècles pour soutenir les défenses naturelles, la digestion et le soin de la peau. Proposé ici sous forme d'extrait, marque Ilwafia.</p>
+          <p style="margin-top:24px;">Le costus marin (Qust al-Hindi) est une racine aromatique citée dans la tradition prophétique et utilisée depuis des siècles dans les traditions du monde arabe. Proposé ici sous forme d'extrait huileux, marque Ilwafia.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -14663,290 +14601,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
   </section>
 </div>
 
-<div id="produitNewMegamassPage" class="subpage" data-hash="produit-megamass" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/megamass_pro.jpg" alt="Mega Mass"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Mega Mass</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Préparation traditionnelle en pâte destinée aux sportifs pour accompagner la prise de masse.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Marque :</strong> Achfrayne Centre.</li><li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <!-- ================= PRODUIT — Pâte l'Engraissés Rapide ================= -->
-<div id="produitEngraissesRapidePage" class="subpage" data-hash="produit-engraisses-rapide" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/engraisses_rapide_hero.jpg" alt="Pâte l'Engraissés Rapide, fruits secs et miel"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Pâte l'Engraissés Rapide</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle à base de fruits secs (amandes, figues, dattes, noix) et de miel, présentée pour accompagner la prise de poids.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Ingrédients&nbsp;:</strong> fruits secs (amandes, figues, dattes, noix), miel.</li>
-              <li><strong>Format&nbsp;:</strong> 250&nbsp;g.</li>
-              <li><strong>Catégorie&nbsp;:</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewAsthmePage" class="subpage" data-hash="produit-asthme" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/asthme_pro.jpg" alt="Composé de l'Asthme"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Composé de l'Asthme</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée pour accompagner le confort respiratoire.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewFaiblesseSexuellePage" class="subpage" data-hash="produit-faiblesse-sexuelle" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/faiblesse_sexuelle_pro.jpg" alt="Composé — Faiblesse Sexuelle"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Composé — Faiblesse Sexuelle</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée dans le cadre du bien-être masculin.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Précaution&nbsp;:</strong> déconseillé aux personnes cardiaques ou hypertendues.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewEjaculationPrecocePage" class="subpage" data-hash="produit-ejaculation-precoce" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/ejaculation_precoce_hero.jpg" alt="Composé — Éjaculation Précoce"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Composé — Éjaculation Précoce</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée dans le cadre du bien-être masculin.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Précaution&nbsp;:</strong> déconseillé aux personnes cardiaques ou hypertendues.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewFertilitePage" class="subpage" data-hash="produit-fertilite" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/fertilite_pro.jpg" alt="Composé de Fertilité"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Composé de Fertilité</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée pour hommes et femmes dans le cadre du bien-être.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewEstomacPage" class="subpage" data-hash="produit-estomac" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/estomac_digestif_pro.jpg" alt="Composé de l'Appareil Digestif"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Composé de l'Appareil Digestif</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée pour le confort digestif.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewProstatePage" class="subpage" data-hash="produit-prostate" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/prostate_pro.jpg" alt="Pâte de Prostate"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Pâte de Prostate</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée dans le cadre du bien-être masculin.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitPateEstomacPage" class="subpage" data-hash="produit-pate-estomac" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/pate_estomac_hero.jpg" alt="Pâte des Maladies de l'Estomac"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Pâte des Maladies de l'Estomac</h1>
-          <div class="product-price">10 €</div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée comme complément alimentaire pour le confort de l'estomac.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Type&nbsp;:</strong> complément alimentaire.</li>
-              <li><strong>Format&nbsp;:</strong> 250&nbsp;g.</li>
-              <li><strong>Catégorie&nbsp;:</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <div id="produitMousseArabiaPage" class="subpage" data-hash="produit-mousse-arabia" hidden>
   <div class="wrap" style="padding-top:120px;">
     <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
@@ -15015,99 +14670,6 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
   </section>
 </div>
 
-<div id="produitNewReinsEnuresiePage" class="subpage" data-hash="produit-reins-enuresie" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/reins_enuresie_pro.jpg" alt="Pâte des Reins et de l'Énurésie Nocturne"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Pâte des Reins et de l'Énurésie Nocturne</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée. Déconseillée aux femmes enceintes selon l'étiquette du fabricant.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Précaution :</strong> déconseillée aux femmes enceintes.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewAntidotePage" class="subpage" data-hash="produit-antidote" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/antidote_pro.jpg" alt="Antidote (Ma'jun Al-Tawakkul)"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Antidote (Ma'jun Al-Tawakkul)</h1>
-          <div class="product-price">10 €<span class="note">250 g, avec Roqya Chariya</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle générale, associée à la pratique de la Roqya chariya.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewThyroidePage" class="subpage" data-hash="produit-thyroide" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/thyroide_pro.jpg" alt="Pâte de Thyroïde"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Bien-être</p>
-          <h1 style="margin-top:16px;">Pâte de Thyroïde</h1>
-          <div class="product-price">10 €<span class="note">250 g</span></div>
-          <p style="margin-top:24px;">Pâte traditionnelle composée, présentée pour accompagner le fonctionnement de la thyroïde.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 250 g.</li><li><strong>Catégorie :</strong> Bien-être — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <div id="produitNewTrichupShampooPage" class="subpage" data-hash="produit-trichup-shampoo" hidden>
   <div class="wrap" style="padding-top:120px;">
     <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
@@ -15123,7 +14685,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Cheveux & Capillaire</p>
           <h1 style="margin-top:16px;">Shampooing Trichup aux plantes</h1>
           <div class="product-price">5 €<span class="note">400 ml</span></div>
-          <p style="margin-top:24px;">Shampooing aux plantes, formulé pour prévenir la chute des cheveux et les fortifier. Sans dioxane, SLS ni parabènes.</p>
+          <p style="margin-top:24px;">Shampooing aux plantes, présenté par la marque comme un soin fortifiant pour les cheveux. Sans dioxane, SLS ni parabènes.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -15247,7 +14809,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Cheveux & Capillaire</p>
           <h1 style="margin-top:16px;">Amla Hair Oil</h1>
           <div class="product-price">7 €<span class="note">100 ml</span></div>
-          <p style="margin-top:24px;">Huile capillaire à l'amla, pour des cheveux longs, forts et foncés.</p>
+          <p style="margin-top:24px;">Huile capillaire à l'amla, un classique des soins capillaires indiens pour nourrir les cheveux.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -15278,7 +14840,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Cheveux & Capillaire</p>
           <h1 style="margin-top:16px;">Amla Gold Hair Oil</h1>
           <div class="product-price">7 €<span class="note">200 ml</span></div>
-          <p style="margin-top:24px;">Huile capillaire enrichie en amla et amande, qui nourrit et fortifie des racines jusqu'aux pointes. Un usage régulier rend les cheveux longs, doux et forts.</p>
+          <p style="margin-top:24px;">Huile capillaire à l'amla et à l'amande, appliquée des racines jusqu'aux pointes pour nourrir les cheveux et les rendre plus doux.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -15371,7 +14933,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Cheveux & Capillaire</p>
           <h1 style="margin-top:16px;">Huile Capillaire à l'huile de Roquette</h1>
           <div class="product-price">10 €</div>
-          <p style="margin-top:24px;">Huile capillaire traditionnelle enrichie à l'huile de roquette, arganier, avocat et amande, présentée pour aider et favoriser la repousse des cheveux.</p>
+          <p style="margin-top:24px;">Huile capillaire traditionnelle à l'huile de roquette, d'argan, d'avocat et d'amande, utilisée en massage du cuir chevelu pour nourrir les cheveux.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -15433,7 +14995,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Cheveux & Capillaire</p>
           <h1 style="margin-top:16px;">Trichup Hair Oil</h1>
           <div class="product-price">10 €<span class="note">200 ml</span></div>
-          <p style="margin-top:24px;">Huile capillaire aux plantes, formule &laquo; Healthy, Long &amp; Strong &raquo; pour des cheveux sains, longs et forts.</p>
+          <p style="margin-top:24px;">Huile capillaire aux plantes, gamme &laquo; Healthy, Long &amp; Strong &raquo; de la marque Trichup.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -15712,42 +15274,11 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Compléments alimentaires</p>
           <h1 style="margin-top:16px;">Shilajit Himalaya</h1>
           <div class="product-price">15 €</div>
-          <p style="margin-top:24px;">Résine himalayenne ancestrale utilisée depuis des millénaires dans les médecines traditionnelles, riche en minéraux et en acide fulvique. Présentée comme soutien à l'énergie et à l'endurance, 2 gélules par jour.</p>
+          <p style="margin-top:24px;">Résine himalayenne utilisée de longue date dans la tradition ayurvédique, proposée en complément alimentaire par la marque Nectarantik. Respecter la dose journalière indiquée sur l'emballage.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
               <li><strong>Marque :</strong> Nectarantik.</li><li><strong>Catégorie :</strong> Compléments alimentaires — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewExodePage" class="subpage" data-hash="produit-exode" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/exode_pro.jpg" alt="exode — Booster d'immunité"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Compléments alimentaires</p>
-          <h1 style="margin-top:16px;">exode — Booster d'immunité</h1>
-          <div class="product-price">15 €<span class="note">30 gélules</span></div>
-          <p style="margin-top:24px;">Complément alimentaire aux graines de nigelle, riche en thymoquinone, le composé actif le plus étudié de la nigelle.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 30 gélules.</li><li><strong>Catégorie :</strong> Compléments alimentaires — rayon Bazar.</li>
             </ul>
           </div>
           <div class="product-hero__actions">
@@ -15929,7 +15460,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Compléments alimentaires</p>
           <h1 style="margin-top:16px;">Ginseng naturel</h1>
           <div class="product-price">7 €<span class="note">15 g, poudre</span></div>
-          <p style="margin-top:24px;">Ginseng naturel en poudre, plante traditionnellement utilisée pour soutenir la vitalité.</p>
+          <p style="margin-top:24px;">Racine de ginseng réduite en poudre, 100% naturelle.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -16025,7 +15556,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Compléments alimentaires</p>
           <h1 style="margin-top:16px;">Le Costus Marin</h1>
           <div class="product-price">5 €<span class="note">40 g</span></div>
-          <p style="margin-top:24px;">Racines de costus marin 100% naturel, utilisées traditionnellement pour soutenir les défenses naturelles.</p>
+          <p style="margin-top:24px;">Racines de costus marin 100% naturel.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -16118,7 +15649,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Compléments alimentaires</p>
           <h1 style="margin-top:16px;">Kalaunji Prash Silver</h1>
           <div class="product-price">12 €</div>
-          <p style="margin-top:24px;">Tonique ayurvédique/unani à la nigelle (kalaunji), enrichi en musli et safran, certifié GMP & ISO 9001:2008.</p>
+          <p style="margin-top:24px;">Préparation de tradition ayurvédique et unani à la nigelle (kalaunji), avec musli et safran, fabriquée sous certification GMP &amp; ISO 9001:2008.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -18750,130 +18281,6 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
   </section>
 </div>
 
-<div id="produitNewTheAntidiabetePage" class="subpage" data-hash="produit-the-antidiabete" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/the_antidiabete.jpg" alt="Thé Anti-Diabète"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Épicerie</p>
-          <h1 style="margin-top:16px;">Thé Anti-Diabète</h1>
-          <div class="product-price">3 €<span class="note">l'un / 5€ les deux, 24 sachets</span></div>
-          <p style="margin-top:24px;">Infusion naturelle de plantes, 24 sachets.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Marque :</strong> Al Ikhlas.</li><li><strong>Format :</strong> 24 sachets.</li><li><strong>Catégorie :</strong> Épicerie — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewTheMinceurPage" class="subpage" data-hash="produit-the-minceur" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/the_minceur.jpg" alt="Thé Minceur"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Épicerie</p>
-          <h1 style="margin-top:16px;">Thé Minceur</h1>
-          <div class="product-price">3 €<span class="note">l'un / 5€ les deux, 20 sachets</span></div>
-          <p style="margin-top:24px;">Infusion naturelle de plantes, 20 sachets.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Marque :</strong> Al Ikhlas.</li><li><strong>Format :</strong> 20 sachets.</li><li><strong>Catégorie :</strong> Épicerie — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewTheColonPage" class="subpage" data-hash="produit-the-colon" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/the_colon.jpg" alt="Thé Côlon"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Épicerie</p>
-          <h1 style="margin-top:16px;">Thé Côlon</h1>
-          <div class="product-price">3 €<span class="note">l'un / 5€ les deux, 24 sachets</span></div>
-          <p style="margin-top:24px;">Infusion naturelle de plantes, 24 sachets.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Marque :</strong> Al Ikhlas.</li><li><strong>Format :</strong> 24 sachets.</li><li><strong>Catégorie :</strong> Épicerie — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="produitNewDiabeteTheAltPage" class="subpage" data-hash="produit-diabete-the-alt" hidden>
-  <div class="wrap" style="padding-top:120px;">
-    <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
-      Retour à la boutique Bazar
-    </a>
-  </div>
-  <section class="section">
-    <div class="wrap">
-      <div class="split product-hero reveal">
-        <div class="split__media"><img src="images/diabete_the_alt.jpg" alt="Diabète-Thé"></div>
-        <div class="split__body">
-          <p class="eyebrow">Bazar &middot; Épicerie</p>
-          <h1 style="margin-top:16px;">Diabète-Thé</h1>
-          <div class="product-price">3 €<span class="note">l'un / 5€ les deux, 24 sachets</span></div>
-          <p style="margin-top:24px;">Infusion bien-être naturelle, 24 sachets.</p>
-          <div class="article-brief" style="margin-top:28px;">
-            <p class="article-brief__label">Fiche produit</p>
-            <ul>
-              <li><strong>Format :</strong> 24 sachets.</li><li><strong>Catégorie :</strong> Épicerie — rayon Bazar.</li>
-            </ul>
-          </div>
-          <div class="product-hero__actions">
-            <a href="#boutique-bazar" data-open="boutiqueBazarPage" data-hash="boutique-bazar" class="btn btn--primary">Disponible à la boutique Bazar</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <div id="produitNewKabirFenouilPage" class="subpage" data-hash="produit-kabir-fenouil" hidden>
   <div class="wrap" style="padding-top:120px;">
     <a href="#boutique-bazar" class="histoire-page__back" data-open="boutiqueBazarPage" data-hash="boutique-bazar" style="color:var(--text-on-paper-dim);">
@@ -19100,7 +18507,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Dentifrice Miswak Original — Dabur</h1>
           <div class="product-price">1,50 € – 3,50 €<span class="note">selon le format</span></div>
-          <p style="margin-top:24px;">Dentifrice à base d'extrait pur d'Al-Arak (racine de siwak), marque Dabur. Formule herbale pensée pour renforcer les dents, assainir les gencives et rafraîchir l'haleine.</p>
+          <p style="margin-top:24px;">Dentifrice à base d'extrait d'Al-Arak (racine de siwak), marque Dabur, pour l'hygiène bucco-dentaire de tous les jours et une haleine fraîche.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -19162,7 +18569,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Dentifrice Miswak Clou de Girofle — Dabur</h1>
           <div class="product-price">5 €</div>
-          <p style="margin-top:24px;">Dentifrice protection anti-caries au clou de girofle, marque Dabur, gamme Miswak. Formule experte pensée pour renforcer la protection contre les caries.</p>
+          <p style="margin-top:24px;">Dentifrice au clou de girofle, marque Dabur, gamme Miswak &laquo; Expert Cavity Protection &raquo;, pour l'hygiène bucco-dentaire de tous les jours.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -19454,7 +18861,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Dahan Bilsan Al-Ajeeb</h1>
           <div class="product-price">Dès 7&nbsp;€<span class="note">7&nbsp;€ en gel &middot; 8&nbsp;€ en crème</span></div>
-          <p style="margin-top:24px;">Baume traditionnel à la graisse de bosse de chameau, utilisé en massage pour soulager les tensions musculaires et articulaires. C'est une recette ancienne que l'on retrouve chez plusieurs fabricants&nbsp;: la nôtre est signée Abu Saad.</p>
+          <p style="margin-top:24px;">Baume traditionnel à la graisse de bosse de chameau, utilisé en massage pour un moment de détente. C'est une recette ancienne que l'on retrouve chez plusieurs fabricants&nbsp;: la nôtre est signée Abu Saad.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -19489,7 +18896,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Dahan Naam Jamid Al-Asly</h1>
           <div class="product-price">7&nbsp;€</div>
-          <p style="margin-top:24px;">Onguent de massage naturel à base de graisse d'autruche solide, une alternative traditionnelle au baume de chameau pour les mêmes usages&nbsp;: détente musculaire et articulaire. Indiqué pour soulager douleurs rhumatismales, mal de dos, douleurs musculaires et articulaires, et raideurs.</p>
+          <p style="margin-top:24px;">Onguent de massage naturel à base de graisse d'autruche solide, une alternative traditionnelle au baume de chameau, pour les mêmes massages de détente.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -20057,7 +19464,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
           <p class="eyebrow">Bazar &middot; Bien-être</p>
           <h1 style="margin-top:16px;">Dahan Massage Black Seed</h1>
           <div class="product-price">7&nbsp;€<span class="note">80 g &middot; disponible en boîte ou en pot</span></div>
-          <p style="margin-top:24px;">Baume de massage à la graine de nigelle, formulé pour soulager la fatigue musculaire, les courbatures et les douleurs articulaires. Disponible en boîte carton comme en pot, au même prix.</p>
+          <p style="margin-top:24px;">Baume de massage à la graine de nigelle, pour un massage relaxant après l'effort. Disponible en boîte carton comme en pot, au même prix.</p>
           <div class="article-brief" style="margin-top:28px;">
             <p class="article-brief__label">Fiche produit</p>
             <ul>
@@ -20891,7 +20298,7 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
             <ul>
               <li><strong>Marque&nbsp;:</strong> Tameem.</li>
               <li><strong>Format&nbsp;:</strong> flacon de 100&nbsp;ml.</li>
-              <li><strong>Huiles disponibles&nbsp;:</strong> Nigelle (force &amp; vitalité), Gingembre (tonifiante, fortifiante), Menthe (rafraîchissante), Tea Tree / Arbre à Thé (purifiante), Oignon (cheveux, visage, corps), Cèdre (acné, cicatrices), Ricin (réparateur &amp; fortifiant), Argan (précieuse), Jojoba (tonifiante), Escargot (anti-âge), Fenugrec (beauté naturelle), Aloe Vera (apaisante), Avocat (hydratante &amp; nourrissante), Coco (nourrissante), Figue de Barbarie (beauté naturelle).</li>
+              <li><strong>Huiles disponibles&nbsp;:</strong> Nigelle, Gingembre, Menthe (rafraîchissante), Tea Tree / Arbre à Thé (purifiante), Oignon (cheveux, visage, corps), Cèdre, Ricin, Argan (précieuse), Jojoba (tonifiante), Escargot (anti-âge), Fenugrec (beauté naturelle), Aloe Vera (apaisante), Avocat (hydratante &amp; nourrissante), Coco (nourrissante), Figue de Barbarie (beauté naturelle).</li>
               <li><strong>Catégorie&nbsp;:</strong> Bien-être — rayon Bazar.</li>
             </ul>
           </div>
@@ -21031,6 +20438,132 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
   </section>
 </div>
 
+<!-- ================= MENTIONS LÉGALES ================= -->
+<div id="mentionsPage" class="subpage" data-hash="mentions-legales" hidden>
+  <div class="wrap" style="padding-top:120px;">
+    <a href="#top" class="histoire-page__back" data-close style="color:var(--text-on-paper-dim);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
+      Retour à l'accueil
+    </a>
+  </div>
+  <section class="histoire-hero">
+    <div class="wrap">
+      <div class="histoire-hero__head reveal">
+        <p class="eyebrow">Informations légales</p>
+        <h1>Mentions légales</h1>
+        <p class="histoire-hero__sub">Qui édite ce site, qui l'héberge, et les informations utiles sur les prix, les garanties et les avis.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section legal-section">
+    <div class="wrap">
+      <div class="article-body legal">
+        <p>Le site dubaicenter.fr présente la galerie Dubaï Center by Zam-Zam et ses six boutiques, au 23 rue Paul Bert à Lyon. Il ne propose aucune vente en ligne&nbsp;: tous les achats se font en boutique.</p>
+        <h2>Éditeur du site</h2>
+        <div class="article-brief">
+          <p class="article-brief__label">Société éditrice</p>
+          <ul>
+            <li><strong>Dénomination&nbsp;:</strong> ZAM-ZAM, qui exploite la galerie Dubaï Center by Zam-Zam.</li>
+            <li><strong>Forme juridique&nbsp;:</strong> société à responsabilité limitée (SARL) au capital de 8&nbsp;000&nbsp;€.</li>
+            <li><strong>Siège social&nbsp;:</strong> 23 rue Paul Bert, 69003 Lyon.</li>
+            <li><strong>Immatriculation&nbsp;:</strong> RCS Lyon 409&nbsp;846&nbsp;615, SIRET 409&nbsp;846&nbsp;615&nbsp;00055.</li>
+            <li><strong>TVA intracommunautaire&nbsp;:</strong> FR61&nbsp;409&nbsp;846&nbsp;615.</li>
+            <li><strong>Téléphone&nbsp;:</strong> <a href="tel:+33699661250" class="inline-link">06&nbsp;99&nbsp;66&nbsp;12&nbsp;50</a>.</li>
+            <li><strong>E-mail&nbsp;:</strong> <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a>.</li>
+            <li><strong>Directeur de la publication&nbsp;:</strong> Omar Mansouri, gérant.</li>
+          </ul>
+        </div>
+        <h2>Hébergement</h2>
+        <p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone&nbsp;: +1&nbsp;877&nbsp;448&nbsp;4820.</p>
+        <h2>Conception et réalisation</h2>
+        <p>Site conçu et réalisé par <a href="https://ouweisbts.github.io/Ouweismansouri/index.html" target="_blank" rel="noopener" class="inline-link">Ouweis Mansouri</a>.</p>
+        <h2>Vente en boutique, prix et garanties</h2>
+        <p>Les produits présentés sur ce site sont vendus uniquement en boutique. Les prix sont indiqués en euros, toutes taxes comprises, et correspondent aux prix pratiqués en boutique&nbsp;; en cas d'écart, le prix affiché en boutique au moment de l'achat s'applique. Les photographies illustrent les produits&nbsp;: les teintes peuvent varier légèrement selon votre écran.</p>
+        <p>Chaque achat bénéficie de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie contre les vices cachés (articles 1641 et suivants du Code civil). Un achat fait en magasin n'ouvre pas de droit de rétractation légal&nbsp;: un éventuel échange relève de la politique de la boutique, à demander sur place.</p>
+        <h2>Produits de bien-être, compléments et cosmétiques</h2>
+        <p>Les fiches produits et les articles du blog présentent l'origine des produits et leurs usages traditionnels. Ils ne constituent pas un avis médical. Aucun produit présenté sur ce site n'est un médicament&nbsp;: aucun ne prévient, ne traite ni ne guérit une maladie.</p>
+        <p>Pour les compléments alimentaires, respectez la dose journalière indiquée sur l'emballage&nbsp;; ils ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain, et se conservent hors de portée des jeunes enfants. En cas de grossesse, d'allaitement, de traitement en cours ou pour un enfant, demandez d'abord l'avis d'un médecin ou d'un pharmacien.</p>
+        <h2>Avis clients</h2>
+        <p>La note affichée sur ce site (4,3 sur 5, 835 avis) est celle de la fiche Google de la galerie, relevée en octobre 2026. Ces avis sont publiés et modérés par Google selon ses propres règles&nbsp;: Dubaï Center ne les vérifie pas et ne peut pas les modifier. <a href="https://www.google.com/maps/search/?api=1&amp;query=Duba%C3%AF+Center+by+Zam-Zam+23+Rue+Paul+Bert+69003+Lyon" target="_blank" rel="noopener" class="inline-link">Consulter les avis sur Google</a>.</p>
+        <h2>Médiation de la consommation</h2>
+        <p>En cas de désaccord lié à un achat, contactez d'abord la galerie, en boutique, au <a href="tel:+33699661250" class="inline-link">06&nbsp;99&nbsp;66&nbsp;12&nbsp;50</a> ou à <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a>&nbsp;: nous chercherons ensemble une solution. Si le désaccord persiste, vous pouvez recourir gratuitement à un médiateur de la consommation (articles L612-1 et suivants du Code de la consommation). Le médiateur de la galerie est en cours de désignation&nbsp;; son nom et ses coordonnées seront publiés ici dès l'adhésion.</p>
+        <h2>Propriété intellectuelle</h2>
+        <p>Les textes, la mise en page, les noms et logos Dubaï Center et Zam-Zam appartiennent à la société ZAM-ZAM. Toute reproduction, totale ou partielle, sans autorisation écrite est interdite. Les marques des produits présentés (Dabur, Hemani, Abu Saad et les autres) appartiennent à leurs titulaires respectifs et ne sont citées que pour désigner les produits vendus en boutique.</p>
+        <p>Si vous êtes l'auteur d'une photographie présente sur ce site et souhaitez qu'elle soit retirée ou créditée, écrivez à <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a>&nbsp;: nous le ferons sans délai.</p>
+        <h2>Polices et bibliothèques</h2>
+        <p>Polices Fraunces (Copyright 2020 The Fraunces Project Authors) et Inter (Copyright 2016 The Inter Project Authors), sous licence SIL Open Font License 1.1, qui autorise leur usage commercial et leur hébergement sur le site&nbsp;: licences <a href="fonts/OFL-fraunces.txt" class="inline-link">Fraunces</a> et <a href="fonts/OFL-inter.txt" class="inline-link">Inter</a>. Animations réalisées avec GSAP et ScrollTrigger (GreenSock, licence standard sans frais).</p>
+        <h2>Accessibilité</h2>
+        <p>Nous voulons que ce site soit utilisable par tous. Si un contenu vous est difficile d'accès, signalez-le au <a href="tel:+33699661250" class="inline-link">06&nbsp;99&nbsp;66&nbsp;12&nbsp;50</a> ou à <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a>&nbsp;: nous vous transmettrons l'information sous une autre forme.</p>
+        <p>Pour la protection de vos données et les cookies, consultez la page <a href="#confidentialite" data-open="confidentialitePage" data-hash="confidentialite" class="inline-link">Confidentialité et cookies</a>.</p>
+        <p class="legal__date">Dernière mise à jour&nbsp;: décembre 2026.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONFIDENTIALITÉ ET COOKIES ================= -->
+<div id="confidentialitePage" class="subpage" data-hash="confidentialite" hidden>
+  <div class="wrap" style="padding-top:120px;">
+    <a href="#top" class="histoire-page__back" data-close style="color:var(--text-on-paper-dim);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12 H5 M11 6 L5 12 L11 18"/></svg>
+      Retour à l'accueil
+    </a>
+  </div>
+  <section class="histoire-hero">
+    <div class="wrap">
+      <div class="histoire-hero__head reveal">
+        <p class="eyebrow">Informations légales</p>
+        <h1>Confidentialité et cookies</h1>
+        <p class="histoire-hero__sub">Aucun cookie, aucune mesure d'audience, aucun formulaire&nbsp;: ce que ce site fait, et ne fait pas, de vos données.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section legal-section">
+    <div class="wrap">
+      <div class="article-body legal">
+        <p>Ce site est une vitrine&nbsp;: il ne contient aucun formulaire, ne crée aucun compte et ne vous demande aucune donnée personnelle. Voici exactement ce qui se passe quand vous le consultez.</p>
+        <div class="article-brief">
+          <p class="article-brief__label">En bref</p>
+          <ul>
+            <li><strong>Aucun cookie déposé par le site,</strong> ni publicité, ni mesure d'audience, ni pixel de réseau social.</li>
+            <li><strong>Polices et animations hébergées sur le site&nbsp;:</strong> aucune connexion à Google Fonts ni à un autre service pour les afficher.</li>
+            <li><strong>Plan Google Maps chargé seulement après votre accord,</strong> au clic sur «&nbsp;Accepter et afficher le plan&nbsp;».</li>
+            <li><strong>Aucune donnée vendue,</strong> louée ou cédée.</li>
+          </ul>
+        </div>
+        <h2>Responsable du traitement</h2>
+        <p>ZAM-ZAM, SARL, 23 rue Paul Bert, 69003 Lyon, RCS Lyon 409&nbsp;846&nbsp;615, représentée par Omar Mansouri, gérant. Contact&nbsp;: <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a> ou <a href="tel:+33699661250" class="inline-link">06&nbsp;99&nbsp;66&nbsp;12&nbsp;50</a>. La galerie traite vos données dans le respect du Règlement général sur la protection des données (RGPD) et de la loi Informatique et Libertés.</p>
+        <h2>Données traitées et finalités</h2>
+        <div class="article-brief">
+          <p class="article-brief__label">Ce que nous traitons</p>
+          <ul>
+            <li><strong>Journaux techniques de l'hébergeur&nbsp;:</strong> comme pour tout site, chaque visite transmet à GitHub Pages votre adresse IP, la page demandée, la date et le type de navigateur. GitHub les conserve pour une durée limitée afin d'assurer la sécurité et le bon fonctionnement du service. Base légale&nbsp;: l'intérêt légitime de la galerie à proposer un site sûr et disponible.</li>
+            <li><strong>Vos messages&nbsp;:</strong> si vous nous écrivez ou nous appelez, nous utilisons vos coordonnées uniquement pour vous répondre, puis nous supprimons l'échange au plus tard 3 ans après le dernier contact. Notre messagerie est fournie par Google (Gmail). Base légale&nbsp;: l'intérêt légitime de la galerie à répondre aux demandes qui lui sont adressées.</li>
+          </ul>
+        </div>
+        <h2>Services extérieurs</h2>
+        <div class="article-brief">
+          <p class="article-brief__label">Liste complète</p>
+          <ul>
+            <li><strong>GitHub Pages (GitHub, Inc.)&nbsp;:</strong> hébergement du site, à chaque visite, adresse IP dans les journaux techniques, États-Unis.</li>
+            <li><strong>Google Maps (Google)&nbsp;:</strong> plan d'accès, seulement après votre clic sur «&nbsp;Accepter et afficher le plan&nbsp;», adresse IP et cookies Google, Union européenne et États-Unis.</li>
+            <li><strong>Instagram, Facebook, TikTok et Google&nbsp;:</strong> simples liens vers nos pages, nos avis et l'itinéraire. Rien n'est chargé tant que vous ne cliquez pas&nbsp;; ensuite, c'est la politique du site visité qui s'applique.</li>
+          </ul>
+        </div>
+        <p>GitHub et Google sont établis aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données entre l'Union européenne et les États-Unis (Data Privacy Framework), auquel ces deux sociétés ont adhéré.</p>
+        <h2>Cookies et traceurs</h2>
+        <p>Ce site ne dépose lui-même aucun cookie et n'enregistre aucune information sur votre appareil. Il n'utilise aucun outil de publicité ni de mesure d'audience.</p>
+        <p><strong>Pourquoi aucun bandeau cookies&nbsp;?</strong> Un bandeau n'est obligatoire que lorsqu'un site dépose, dès votre arrivée, des traceurs qui demandent votre accord. Ici, aucun n'est déposé&nbsp;: votre accord est demandé au moment précis où un service extérieur pourrait en déposer, c'est-à-dire le plan Google Maps. Si la galerie ajoute un jour un outil de mesure d'audience, un bandeau avec des boutons «&nbsp;Accepter&nbsp;» et «&nbsp;Refuser&nbsp;» de même taille sera mis en place avant tout dépôt.</p>
+        <p><strong>Le plan Google Maps.</strong> Tant que vous ne cliquez pas sur «&nbsp;Accepter et afficher le plan&nbsp;», rien n'est chargé depuis Google. Votre clic, précédé de l'information affichée sur le plan, vaut accord pour la page en cours&nbsp;; il n'est pas mémorisé et vous sera redemandé à la prochaine visite. Pour effacer les cookies déjà déposés par Google, utilisez les réglages de votre navigateur. Vous pouvez aussi ouvrir l'itinéraire directement sur Google Maps, sans afficher le plan sur ce site.</p>
+        <h2>Vos droits</h2>
+        <p>Vous pouvez demander à accéder à vos données, les faire corriger ou effacer, vous opposer à leur traitement, en limiter l'usage ou en recevoir une copie. Écrivez à <a href="mailto:dubaicenterlyon@gmail.com" class="inline-link">dubaicenterlyon@gmail.com</a> ou appelez le <a href="tel:+33699661250" class="inline-link">06&nbsp;99&nbsp;66&nbsp;12&nbsp;50</a>&nbsp;: nous répondons dans un délai d'un mois au plus. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur <a href="https://www.cnil.fr" target="_blank" rel="noopener" class="inline-link">cnil.fr</a>.</p>
+        <p>Les informations sur la société et l'hébergeur figurent dans les <a href="#mentions-legales" data-open="mentionsPage" data-hash="mentions-legales" class="inline-link">mentions légales</a>.</p>
+        <p class="legal__date">Dernière mise à jour&nbsp;: décembre 2026.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
@@ -21064,6 +20597,10 @@ footer.footer--ink .footer__social a:hover{border-color:var(--brass-light);color
     </div>
     <div class="footer__bottom">
       <span>© 2026 Dubaï Center<sup>®</sup> by Zam-Zam<sup>®</sup></span>
+      <nav class="footer__legal" aria-label="Informations légales">
+        <a href="#mentions-legales" data-open="mentionsPage" data-hash="mentions-legales">Mentions légales</a>
+        <a href="#confidentialite" data-open="confidentialitePage" data-hash="confidentialite">Confidentialité et cookies</a>
+      </nav>
       <span>Conçu par <a href="https://ouweisbts.github.io/Ouweismansouri/index.html" target="_blank" rel="noopener" class="inline-link">Ouweis</a></span>
     </div>
   </div>
@@ -21556,7 +21093,8 @@ buildMobileCategoryCarousels(document.getElementById('boutiqueJfDarnaPage'));
     'histoirePage', 'blogIndexPage',
     'articleZamzamPage', 'articleNigellePage', 'articleSiwakPage', 'articleDattesPage',
     'boutiqueBazarPage', 'boutiqueHommePage', 'boutiqueFemmePage',
-    'boutiqueLibrairiePage', 'boutiqueAccessoiresDecoPage', 'boutiqueJfDarnaPage'
+    'boutiqueLibrairiePage', 'boutiqueAccessoiresDecoPage', 'boutiqueJfDarnaPage',
+    'mentionsPage', 'confidentialitePage'
   ]);
   const footerEl = document.querySelector('footer');
 
@@ -21625,6 +21163,22 @@ buildMobileCategoryCarousels(document.getElementById('boutiqueJfDarnaPage'));
         }
       }
     });
+  });
+})();
+
+// Google Maps is loaded only after the visitor agrees (Google sets cookies and receives the IP address)
+(function(){
+  const map = document.querySelector('[data-map]');
+  if(!map) return;
+  const btn = map.querySelector('[data-map-load]');
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.title = 'Plan : Dubaï Center by Zam-Zam, 23 rue Paul Bert, 69003 Lyon';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.google.com/maps?q=Duba%C3%AF+Center+by+Zam-Zam+23+Rue+Paul+Bert+69003+Lyon&hl=fr&output=embed';
+    map.insertBefore(f, map.firstChild);
+    map.classList.add('is-live');
+    f.focus();
   });
 })();
 
